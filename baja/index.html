@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <script>
+
+
+
+
+
+  </script>
+
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Baja | Unicuritiba</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #f4f4f4;
+      scroll-behavior: smooth;
+    }
+
+    /* ======== ACESSIBILIDADE ======== */
+    a:focus, button:focus {
+      outline: 3px solid #005fcc;
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #005fcc;
+      color: #fff;
+      padding: 8px;
+      z-index: 100;
+      transition: top 0.3s;
+    }
+    .skip-link:focus {
+      top: 10px;
+    }
+
+    /* ======== CABEÇALHO ======== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 50px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-area img {
+      height: 50px;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-area img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ======== TÍTULO ======== */
+    .Titulo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #004aad;
+      margin: 0;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+    }
+
+    /* ======== MENU ======== */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #111;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #004aad;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+
+    nav a:hover {
+      color: #004aad;
+      text-shadow: 0 0 6px rgba(0,74,173,0.3);
+    }
+
+    /* ======== HERO ======== */
+    .hero {
+      position: relative;
+      background: url('baja 1.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8));
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      animation: slideDown 1.2s ease-out forwards;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      animation: fadeIn 2s ease-in 0.8s forwards;
+    }
+
+    .botao-hero {
+      background-color: #005fcc;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+      display: inline-block;
+      animation: fadeIn 2.5s ease-in 1s forwards;
+    }
+
+    .botao-hero:hover {
+      background-color: #0044aa;
+      transform: scale(1.05);
+    }
+
+    /* ======== ANIMAÇÕES ======== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ======== RODAPÉ ======== */
+    footer {
+      background-color: #1e1e1e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+    }
+
+    /* ======== RESPONSIVIDADE ======== */
+    @media (max-width: 850px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        padding: 15px 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .Titulo h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header role="banner">
+    <div class="logo-area">
+      <img src="unicuritiba.jpg" alt="Logo da Unicuritiba" />
+      <img src="Logo.png" alt="Logo do Projeto Baja" />
+    </div>
+
+    <div class="Titulo">
+      <h1>Projeto Baja</h1>
+    </div>
+
+    <nav  id="myLinks"aria-label="Menu principal">
+      <a href="/index.html">Início</a>
+      <a href="Sobre/index.html">Sobre</a>
+      <a href="Equipes/index.html">Equipes</a>
+      <a href="Veiculos/index.html">Veículos</a>
+      <a href="Competições/index.html">Competições</a>
+      <a href="Galeria/index.html">Galeria</a>
+      <a href="Contato/index.html">Contato</a>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="hero" role="img" aria-label="Imagem do carro do Projeto Baja">
+      <div class="hero-content">
+        <h1>Potência em cada detalhe</h1>
+        <p>Da sala de aula às pistas — Projeto Baja e Unicuritiba</p>
+        <a href="Sobre/index.html" class="botao-hero">Saiba mais</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Projeto Baja | Unicuritiba</p>
+  </footer>
+</body>
+</html>
